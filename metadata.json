@@ -1,0 +1,6 @@
+{
+  "name": "Casa Nochebuena — Menú Festivo",
+  "description": "Menú digital interactivo en 3D para cenas de Navidad y Año Nuevo en Toluca y Santa Cruz Atizapán.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: #081A12;
+    color: #1C1917;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.perspective-card {
+  perspective: 1100px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.pop-out-media {
+  transform: translateZ(0px) scale(1);
+  transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1), filter 280ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.group:hover .pop-out-media,
+.group:focus-within .pop-out-media,
+.pop-active .pop-out-media {
+  transform: translateZ(46px) translateY(-6px) scale(1.06);
+  filter: drop-shadow(0 24px 28px rgba(14, 42, 31, 0.34));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pop-out-media,
+  .group:hover .pop-out-media,
+  .group:focus-within .pop-out-media,
+  .pop-active .pop-out-media {
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+@media print {
+  @page {
+    margin: 12mm;
+  }
+
+  body {
+    background-color: #ffffff !important;
+    color: #1c1917 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .perspective-card,
+  .preserve-3d,
+  .pop-out-media {
+    transform: none !important;
+    transition: none !important;
+    filter: none !important;
+    break-inside: avoid;
+  }
+}
+
